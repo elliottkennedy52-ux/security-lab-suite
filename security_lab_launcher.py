@@ -14,10 +14,10 @@ LABS = [
     ("Email Auth & Phishing Auditor", "email-auth-phish-auditor", "email_auditor.py", "samples"),
     ("SBOM & Supply-Chain Auditor", "sbom-supply-chain-auditor", "sbom_auditor.py", "samples"),
     ("Terraform & K8s IaC Auditor", "iac-misconfig-auditor", "iac_auditor.py", "samples"),
-    ("Vulnerability Triage Engine", "vuln-triage-engine", "", ""),
-    ("Entra ID & RBAC Auditor", "entra-rbac-auditor", "", ""),
+    ("Vulnerability Triage Engine", "vuln-triage-engine", "triage_engine.py", ""),
+    ("Entra ID & RBAC Auditor", "entra-rbac-auditor", "entra_auditor.py", ""),
     ("Web Access Log Auditor", "web-access-log-auditor", "src/auditor.py", ""),
-    ("SSH Intrusion Log Auditor", "ssh-log-auditor", "", ""),
+    ("SSH Intrusion Log Auditor", "ssh-log-auditor", "auditor.py", "--demo"),
     ("HTTP Security Header Auditor", "http-header-auditor", "header_audit.py", "http://127.0.0.1:4280"),
     ("DVWA Auto Scanner", "dvwa-auto-scanner", "", "--help"),
     ("Sentinel KQL Hunting Pack", "sentinel-kql-hunting-pack", "", ""),
@@ -116,7 +116,7 @@ class SecurityLabApp(tk.Tk):
     def on_select_lab(self) -> None:
         _, folder, _, default_arg = LABS[self.selected_lab.get()]
         repo_dir = LABS_DIR / folder
-        if not default_arg and (repo_dir / "samples").is_dir():
+        if not default_arg and folder not in {"vuln-triage-engine", "entra-rbac-auditor"} and (repo_dir / "samples").is_dir():
             default_arg = "samples"
         self.arg_var.set(default_arg)
 
