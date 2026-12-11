@@ -23,3 +23,5 @@ python3 security_lab_launcher.py
 python3 -m pytest -v
 ruff check .
 ```
+
+- **Linux EDR & FIM Agent (`linux-edr-agent`):** Process/reverse-shell detection, SHA-256 file integrity monitoring, and quarantine containment.

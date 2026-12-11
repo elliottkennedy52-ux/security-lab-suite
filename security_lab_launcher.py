@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clickable Desktop GUI Launcher for Elliott's 10 Security Engineering Labs."""
+"""Clickable Desktop GUI Launcher for Elliott's Security Engineering Labs."""
 
 from __future__ import annotations
 
@@ -11,14 +11,35 @@ from tkinter import filedialog, scrolledtext, ttk
 LABS_DIR = Path.home() / "labs"
 
 LABS = [
-    ("Email Auth & Phishing Auditor", "email-auth-phish-auditor", "email_auditor.py", "samples"),
-    ("SBOM & Supply-Chain Auditor", "sbom-supply-chain-auditor", "sbom_auditor.py", "samples"),
-    ("Terraform & K8s IaC Auditor", "iac-misconfig-auditor", "iac_auditor.py", "samples"),
+    ("Linux EDR & FIM Agent", "linux-edr-agent", "edr_agent.py", "--scan-procs"),
+    (
+        "Email Auth & Phishing Auditor",
+        "email-auth-phish-auditor",
+        "email_auditor.py",
+        "samples",
+    ),
+    (
+        "SBOM & Supply-Chain Auditor",
+        "sbom-supply-chain-auditor",
+        "sbom_auditor.py",
+        "samples",
+    ),
+    (
+        "Terraform & K8s IaC Auditor",
+        "iac-misconfig-auditor",
+        "iac_auditor.py",
+        "samples",
+    ),
     ("Vulnerability Triage Engine", "vuln-triage-engine", "triage_engine.py", ""),
     ("Entra ID & RBAC Auditor", "entra-rbac-auditor", "entra_auditor.py", ""),
     ("Web Access Log Auditor", "web-access-log-auditor", "src/auditor.py", ""),
     ("SSH Intrusion Log Auditor", "ssh-log-auditor", "auditor.py", "--demo"),
-    ("HTTP Security Header Auditor", "http-header-auditor", "header_audit.py", "http://127.0.0.1:4280"),
+    (
+        "HTTP Security Header Auditor",
+        "http-header-auditor",
+        "header_audit.py",
+        "http://127.0.0.1:4280",
+    ),
     ("DVWA Auto Scanner", "dvwa-auto-scanner", "", "--help"),
     ("Sentinel KQL Hunting Pack", "sentinel-kql-hunting-pack", "", ""),
 ]
@@ -29,7 +50,10 @@ def find_script(repo_dir: Path, preferred: str) -> Path | None:
         return repo_dir / preferred
     for pattern in ("*.py", "src/*.py"):
         for candidate in sorted(repo_dir.glob(pattern)):
-            if not candidate.name.startswith("test_") and candidate.name != "__init__.py":
+            if (
+                not candidate.name.startswith("test_")
+                and candidate.name != "__init__.py"
+            ):
                 return candidate
     return None
 
@@ -93,14 +117,22 @@ class SecurityLabApp(tk.Tk):
         ctrl = tk.Frame(right, bg="#0f172a")
         ctrl.pack(fill="x", pady=(0, 8))
 
-        tk.Label(ctrl, text="Target / Args:", fg="#cbd5e1", bg="#0f172a").pack(side="left")
+        tk.Label(ctrl, text="Target / Args:", fg="#cbd5e1", bg="#0f172a").pack(
+            side="left"
+        )
         self.arg_var = tk.StringVar()
         self.arg_entry = ttk.Entry(ctrl, textvariable=self.arg_var, width=28)
         self.arg_entry.pack(side="left", padx=6, fill="x", expand=True)
 
-        ttk.Button(ctrl, text="Browse File...", command=self.pick_file).pack(side="left", padx=3)
-        ttk.Button(ctrl, text="Run Audit", command=self.run_selected).pack(side="left", padx=3)
-        ttk.Button(ctrl, text="Run Pytest", command=self.run_tests).pack(side="left", padx=3)
+        ttk.Button(ctrl, text="Browse File...", command=self.pick_file).pack(
+            side="left", padx=3
+        )
+        ttk.Button(ctrl, text="Run Audit", command=self.run_selected).pack(
+            side="left", padx=3
+        )
+        ttk.Button(ctrl, text="Run Pytest", command=self.run_tests).pack(
+            side="left", padx=3
+        )
 
         self.output = scrolledtext.ScrolledText(
             right,
@@ -116,7 +148,11 @@ class SecurityLabApp(tk.Tk):
     def on_select_lab(self) -> None:
         _, folder, _, default_arg = LABS[self.selected_lab.get()]
         repo_dir = LABS_DIR / folder
-        if not default_arg and folder not in {"vuln-triage-engine", "entra-rbac-auditor"} and (repo_dir / "samples").is_dir():
+        if (
+            not default_arg
+            and folder not in {"vuln-triage-engine", "entra-rbac-auditor"}
+            and (repo_dir / "samples").is_dir()
+        ):
             default_arg = "samples"
         self.arg_var.set(default_arg)
 
@@ -130,7 +166,9 @@ class SecurityLabApp(tk.Tk):
         self.output.delete("1.0", tk.END)
         self.output.insert(tk.END, f"$ {' '.join(cmd)}\n{'=' * 65}\n\n")
         self.update()
-        res = subprocess.run(cmd, check=False, cwd=str(cwd), capture_output=True, text=True)
+        res = subprocess.run(
+            cmd, check=False, cwd=str(cwd), capture_output=True, text=True
+        )
         if res.stdout:
             self.output.insert(tk.END, res.stdout)
         if res.stderr:
@@ -142,7 +180,9 @@ class SecurityLabApp(tk.Tk):
         if folder == "sentinel-kql-hunting-pack":
             kql_files = sorted(repo_dir.rglob("*.kql")) + sorted(repo_dir.rglob("*.md"))
             self.output.delete("1.0", tk.END)
-            self.output.insert(tk.END, f"{label} Files:\n\n" + "\n".join(str(p) for p in kql_files))
+            self.output.insert(
+                tk.END, f"{label} Files:\n\n" + "\n".join(str(p) for p in kql_files)
+            )
             return
 
         script = find_script(repo_dir, preferred)
