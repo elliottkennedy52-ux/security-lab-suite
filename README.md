@@ -1,6 +1,6 @@
 # security-lab-suite
 
-Unified Python `tkinter` desktop control plane and `.desktop` launcher wrapping **10 security engineering & auditing CLI tools** into a single dark-mode GUI workflow with one-click file browsing, live audit execution, and `pytest` verification.
+Unified Python `tkinter` desktop control plane and `.desktop` launcher wrapping **11 security engineering & auditing CLI tools** into a single dark-mode GUI workflow with one-click file browsing, live audit execution, and `pytest` verification.
 
 ## Integrated Security Tools
 1. **Email Auth & Phishing Auditor** (`email-auth-phish-auditor`)
