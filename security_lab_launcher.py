@@ -90,10 +90,33 @@ class SecurityLabApp(tk.Tk):
             pady=8,
         ).pack(fill="x")
 
+        canvas = tk.Canvas(left, bg="#1e293b", highlightthickness=0, width=250)
+        scrollbar = ttk.Scrollbar(left, orient="vertical", command=canvas.yview)
+        list_frame = tk.Frame(canvas, bg="#1e293b")
+        list_frame.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all")),
+        )
+        win_id = canvas.create_window((0, 0), window=list_frame, anchor="nw")
+        canvas.bind("<Configure>", lambda e: canvas.itemconfig(win_id, width=e.width))
+        canvas.configure(yscrollcommand=scrollbar.set)
+        canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+        def _on_mousewheel(event: tk.Event) -> None:
+            if getattr(event, "num", None) == 4 or getattr(event, "delta", 0) > 0:
+                canvas.yview_scroll(-1, "units")
+            elif getattr(event, "num", None) == 5 or getattr(event, "delta", 0) < 0:
+                canvas.yview_scroll(1, "units")
+
+        for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            canvas.bind(seq, _on_mousewheel)
+            list_frame.bind(seq, _on_mousewheel)
+
         self.selected_lab = tk.IntVar(value=0)
         for idx, (label, _, _, _) in enumerate(LABS):
             rb = tk.Radiobutton(
-                left,
+                list_frame,
                 text=label,
                 variable=self.selected_lab,
                 value=idx,
@@ -110,6 +133,8 @@ class SecurityLabApp(tk.Tk):
                 relief="flat",
             )
             rb.pack(fill="x", padx=6, pady=2)
+            for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                rb.bind(seq, _on_mousewheel)
 
         right = tk.Frame(main_frame, bg="#0f172a")
         right.pack(side="right", fill="both", expand=True)
