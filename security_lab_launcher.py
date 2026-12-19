@@ -32,6 +32,7 @@ LABS = [
         "iac_auditor.py",
         "samples",
     ),
+    ("SCAP Compliance Auditor", "scap-compliance-auditor", "scap_auditor.py", "samples/sample_xccdf_results.xml"),
     ("Vulnerability Triage Engine", "vuln-triage-engine", "triage_engine.py", ""),
     ("Entra ID & RBAC Auditor", "entra-rbac-auditor", "entra_auditor.py", ""),
     ("Web Access Log Auditor", "web-access-log-auditor", "src/auditor.py", ""),
