@@ -43,6 +43,7 @@ LABS = [
         "http://127.0.0.1:4280",
     ),
     ("DVWA Auto Scanner", "dvwa-auto-scanner", "", "--help"),
+    ("Splunk SPL Detection Pack", "splunk-spl-detection-pack", "spl_validator.py", "--validate"),
     ("Sentinel KQL Hunting Pack", "sentinel-kql-hunting-pack", "", ""),
 ]
 
