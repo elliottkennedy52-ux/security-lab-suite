@@ -12,6 +12,8 @@ LABS_DIR = Path.home() / "labs"
 
 LABS = [
     ("Linux EDR & FIM Agent", "linux-edr-agent", "edr_agent.py", "--scan-procs"),
+    ("IoC Enricher & SOAR Playbook", "ioc-enricher", "ioc_enricher.py", "samples/phishing_alert.log"),
+    ("Suricata NIDS PCAP Lab", "suricata-nids-lab", "nids_triage.py", "--simulate"),
     (
         "Email Auth & Phishing Auditor",
         "email-auth-phish-auditor",
